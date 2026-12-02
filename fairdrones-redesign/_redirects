@@ -2,3 +2,9 @@
 # Per cambiare indirizzo (es. https://app.fairdrones.it/demo/) si modifica solo questa riga.
 # Funziona sia con il deploy da git sia caricando la cartella a mano su Netlify. 302: non resta in cache.
 /area-riservata    https://fairdrones-demo.onrender.com/demo/    302!
+
+# Vecchie pagine di approfondimento (dicembre 2026): ora il sito e' diviso per servizio
+/come-funziona.html       /consegne.html              301
+/tecnologia.html          /per-enti.html              301
+/en/how-it-works.html     /en/deliveries.html         301
+/en/technology.html       /en/for-authorities.html    301
