@@ -2,20 +2,20 @@ FAIRDRONES — NUOVO SITO
 =======================
 
 CONTENUTO DELLA CARTELLA
-  index.html            Homepage che vende il servizio (non descrive la startup):
-                        apertura, il problema, cosa puoi fare, cosa include, come si
-                        attiva, per chi, "gia' al lavoro con", richiesta di proposta
-                        (i moduli sono qui; la scheda "Enti e aziende" e' aperta per prima)
-  come-funziona.html    Approfondimento breve: il percorso di una consegna, come decide il
-                        software, il confronto con l'elicottero
-  tecnologia.html       Approfondimento breve: il software, la rete di stazioni e la
-                        Fairbox, la ricerca sul vento
-  chi-siamo.html        Approfondimento: il progetto, team, collaboratori, TEF Ignition
+  index.html            Homepage: il servizio di droni dove la strada finisce, i tre
+                        servizi (enti, aziende, consegne), come lavoriamo, invito agli
+                        operatori, "gia' al lavoro con", richiesta di proposta (i moduli
+                        sono qui; la scheda "Enti e aziende" e' aperta per prima)
+  per-enti.html         Servizio per comuni, comunita' montane e parchi
+  per-aziende.html      Servizio per utility, reti, impianti e cantieri
+  consegne.html         Consegne per rifugi, alpeggi, borghi e isole (chi riceve)
+  chi-siamo.html        Il progetto, team, collaboratori, TEF Ignition
   grazie.html           Pagina "Messaggio inviato" (usata solo se il browser ha JavaScript disattivato)
-  en/                   Versione inglese: index.html, how-it-works.html, technology.html,
-                        about.html, thank-you.html
+  en/                   Versione inglese: index.html, for-authorities.html,
+                        for-companies.html, deliveries.html, about.html, thank-you.html
+  _redirects            Indirizzo dell'area riservata e redirect delle vecchie pagine
+                        come-funziona.html e tecnologia.html
   assets/site.js        Script comune a tutte le pagine (tema, menu su telefono, moduli)
-  _redirects            Indirizzo dell'area riservata (/area-riservata)
   privacy-policy.html   Informativa privacy (GDPR, artt. 13-14)
   cookie-policy.html    Informativa cookie
   assets/style.css      Tutto lo stile del sito
