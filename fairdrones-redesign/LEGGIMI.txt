@@ -2,11 +2,10 @@ FAIRDRONES — NUOVO SITO
 =======================
 
 CONTENUTO DELLA CARTELLA
-  index.html            Homepage breve, allineata al deck finale TEF (FairDrones gestisce
-                        il servizio di droni di un territorio per conto dell'ente):
-                        apertura, il problema con tre numeri e fonti, un servizio e
-                        quattro vantaggi, stazione / app / console, roadmap, con chi
-                        lavoriamo, contatti (i moduli sono qui)
+  index.html            Homepage che vende il servizio (non descrive la startup):
+                        apertura, il problema, cosa puoi fare, cosa include, come si
+                        attiva, per chi, "gia' al lavoro con", richiesta di proposta
+                        (i moduli sono qui; la scheda "Enti e aziende" e' aperta per prima)
   come-funziona.html    Approfondimento breve: il percorso di una consegna, come decide il
                         software, il confronto con l'elicottero
   tecnologia.html       Approfondimento breve: il software, la rete di stazioni e la

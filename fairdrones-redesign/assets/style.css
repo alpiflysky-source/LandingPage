@@ -2761,8 +2761,8 @@ p {
    35. HOMEPAGE: numeri del problema, quattro vantaggi (deck finale)
    -------------------------------------------------------------------------- */
 :root { --lime: #7cb60e; }
-.problem .grid { align-items: start; }
-.problem-copy { grid-column: 1 / 10; }
+.problem .grid { align-items: end; }
+.problem-copy { grid-column: 1 / 8; }
 .stats {
   margin-top: clamp(32px, 4vw, 56px);
   padding-inline: var(--m);
@@ -2806,4 +2806,67 @@ p {
 }
 @media (max-width: 760px) {
   .stats, .wins-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* --------------------------------------------------------------------------
+   36. HOMEPAGE DI VENDITA: cosa include, fiducia
+   -------------------------------------------------------------------------- */
+.included {
+  padding-block: var(--section);
+  background: var(--paper);
+  color: var(--ink);
+}
+.included .grid { align-items: start; row-gap: 32px; }
+.included-copy { grid-column: 1 / 6; display: grid; gap: 22px; justify-items: start; }
+.included-lead {
+  font-size: var(--step-lead);
+  line-height: 1.4;
+  color: var(--ink-soft);
+  max-width: 32ch;
+}
+.included-list {
+  grid-column: 7 / 13;
+  display: grid;
+  gap: 4px;
+}
+.included-list li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 16px 0;
+  font-size: var(--step-lead);
+  line-height: 1.35;
+}
+.included-list li::before {
+  content: "";
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 70% no-repeat;
+}
+
+.trust { padding-block: clamp(40px, 5vw, 72px); background: var(--deep); color: var(--on-deep); }
+.trust .grid { align-items: center; row-gap: 24px; }
+.trust-text {
+  grid-column: 1 / 6;
+  font-size: var(--step-lead);
+  line-height: 1.4;
+  color: var(--on-deep-soft);
+}
+.trust-logos {
+  grid-column: 7 / 13;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(20px, 3vw, 40px);
+}
+.trust-logos img { height: clamp(56px, 5vw, 80px); width: auto; }
+.trust-logos .trust-tef { height: auto; width: clamp(180px, 18vw, 260px); }
+
+@media (max-width: 1100px) {
+  .included-copy, .included-list, .trust-text, .trust-logos { grid-column: 1 / -1; }
+  .trust-logos { justify-content: flex-start; }
 }
