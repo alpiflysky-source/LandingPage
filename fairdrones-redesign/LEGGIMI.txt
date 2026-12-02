@@ -2,9 +2,10 @@ FAIRDRONES — NUOVO SITO
 =======================
 
 CONTENUTO DELLA CARTELLA
-  index.html            Homepage, volutamente breve e generale (allineata al deck del
-                        Workshop 3 TEF): apertura, il problema, punti di forza, per chi,
-                        roadmap (fase 0, 1, 2, visione), la tecnologia in breve, con chi
+  index.html            Homepage breve, allineata al deck finale TEF (FairDrones gestisce
+                        il servizio di droni di un territorio per conto dell'ente):
+                        apertura, il problema con tre numeri e fonti, un servizio e
+                        quattro vantaggi, stazione / app / console, roadmap, con chi
                         lavoriamo, contatti (i moduli sono qui)
   come-funziona.html    Approfondimento breve: il percorso di una consegna, come decide il
                         software, il confronto con l'elicottero
@@ -21,8 +22,10 @@ CONTENUTO DELLA CARTELLA
   assets/style.css      Tutto lo stile del sito
   assets/fonts/         Font Manrope e Inter (in locale, niente Google Fonts)
   assets/img/           Foto del team e immagini del sito. Logo (versione V2):
-                        logo-fairdrones.svg       logo completo a colori, vettoriale
-                        logo-fairdrones-mono.svg  logo in un colore (versione N), vettoriale.
+                        logo-mark.svg             simbolo nuovo (F a due foglie, dal deck
+                                                  finale su Canva), a colori, vettoriale
+                        logo-fairdrones.svg       logo V2 con la scritta (non piu' usato)
+                        logo-fairdrones-mono.svg  logo V2 in un colore (non piu' usato).
                           Nella barra in alto e nel footer il logo monocromatico e'
                           scritto direttamente nell'HTML: prende il colore del testo
                           (bianco sulla foto, verde scuro sulle pagine chiare, chiaro
@@ -81,13 +84,13 @@ COME FUNZIONA
                          stato, messaggio
     contatto-aziende     campi: tipo, lingua, nome, azienda, email, messaggio
                          (scheda "Enti e aziende")
-  La scheda di contatto-rifugi si chiama "Luoghi remoti": vale per rifugi,
-  isole, cantieri e strutture isolate. Il campo "rifugio" contiene il nome
+  La scheda di contatto-rifugi si chiama "Comunità e strutture": vale per
+  rifugi, borghi, isole e cantieri. Il campo "rifugio" contiene il nome
   della struttura o del luogo.
   Il campo "lingua" vale IT o EN: dice da quale versione del sito arriva il
   messaggio, cosi' sapete in che lingua rispondere.
   Oggetto dell'email ricevuta:
-    "Nuova richiesta dal sito FairDrones — Luogo remoto"
+    "Nuova richiesta dal sito FairDrones — Consegna"
     "Nuovo operatore dal sito FairDrones"
     "Nuova proposta dal sito FairDrones — Ente o azienda"
     (dalla versione inglese gli oggetti sono in inglese)
