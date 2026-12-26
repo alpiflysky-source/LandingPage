@@ -13,13 +13,13 @@
   const t = EN ? {
     luoghi: { malga: 'Alpine farm', cresta: 'East hut', prato: 'Hamlet', lago: 'West hut' },
     ok: 'Reachable', air: d => `${d} days of supplies`,
-    persone: 'people cut off', giorni: 'days of supplies where they run out first', voli: n => n === 1 ? 'flight a day to resupply them' : 'flights a day to resupply them',
-    prima: 'Resupply order'
+    persone: 'people cut off', giorni: { malga: 'days of supplies at the alpine farm', cresta: 'days of supplies at the east hut', prato: 'days of supplies in the hamlet', lago: 'days of supplies at the west hut' }, voli: n => n === 1 ? 'flight a day to resupply them' : 'flights a day to resupply them',
+    prima: 'Resupply order, with people'
   } : {
     luoghi: { malga: 'Alpeggio', cresta: 'Rifugio est', prato: 'Frazione', lago: 'Rifugio ovest' },
     ok: 'Raggiungibile', air: d => `Scorte per ${d} giorni`,
-    persone: 'persone isolate', giorni: 'giorni di scorte dove ne restano meno', voli: n => n === 1 ? 'volo al giorno per rifornirle' : 'voli al giorno per rifornirle',
-    prima: 'Chi si rifornisce prima'
+    persone: 'persone isolate', giorni: { malga: 'giorni di scorte all\'alpeggio', cresta: 'giorni di scorte al rifugio est', prato: 'giorni di scorte nella frazione', lago: 'giorni di scorte al rifugio ovest' }, voli: n => n === 1 ? 'volo al giorno per rifornirle' : 'voli al giorno per rifornirle',
+    prima: 'Chi si rifornisce prima, con le persone'
   };
   const LUOGHI = [
     { id: 'cresta', persone: 22, scorte: 2, vie: ['s1', 't3'] },
@@ -108,8 +108,8 @@
     const n = l.reduce((s, p) => s + p.persone, 0), f = l.reduce((s, p) => s + voli(p), 0);
     out.querySelector('.valle-dati').innerHTML =
       `<p class="valle-grande"><b>${n}</b> ${t.persone}</p>` +
-      `<ul><li><b>${l[0].scorte}</b> ${t.giorni}</li><li><b>${f}</b> ${t.voli(f)}</li></ul>` +
-      `<p class="valle-ordine"><span>${t.prima}</span> ${l.map(p => t.luoghi[p.id]).join(', ')}</p>`;
+      `<ul><li><b>${l[0].scorte}</b> ${t.giorni[l[0].id]}</li><li><b>${f}</b> ${t.voli(f)}</li></ul>` +
+      `<p class="valle-ordine"><span>${t.prima}</span> ${l.map(p => `${t.luoghi[p.id]} ${p.persone}`).join(', ')}</p>`;
   };
   const toggle = id => { chiuse.has(id) ? chiuse.delete(id) : chiuse.add(id); paint(); };
   buttons.forEach(b => b.addEventListener('click', () => toggle(b.dataset.via)));

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FairDrones · Drone logistics in difficult terrain</title>
-<meta name="description" content="The drone service where the road ends: for local authorities, companies and people who live or work in isolated areas. Authorised operators, organised by us.">
+<meta name="description" content="Resupply by cargo drone for mountain huts, alpine farms and hamlets, and a plan ready for when a road closes. For local authorities, with authorised operators.">
 <link rel="canonical" href="https://fairdrones.it/en/">
 <link rel="alternate" hreflang="it" href="https://fairdrones.it/">
 <link rel="alternate" hreflang="en" href="https://fairdrones.it/en/">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FairDrones">
 <meta property="og:title" content="FairDrones · Drone logistics in difficult terrain">
-<meta property="og:description" content="The drone service where the road ends: for local authorities, companies and people who live or work in isolated areas. Authorised operators, organised by us.">
+<meta property="og:description" content="Resupply by cargo drone for mountain huts, alpine farms and hamlets, and a plan ready for when a road closes. For local authorities, with authorised operators.">
 <meta property="og:url" content="https://fairdrones.it/en/">
 <meta property="og:image" content="https://fairdrones.it/assets/img/valle-social.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:locale:alternate" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FairDrones · Drone logistics in difficult terrain">
-<meta name="twitter:description" content="The drone service where the road ends: for local authorities, companies and people who live or work in isolated areas. Authorised operators, organised by us.">
+<meta name="twitter:description" content="Resupply by cargo drone for mountain huts, alpine farms and hamlets, and a plan ready for when a road closes. For local authorities, with authorised operators.">
 <meta name="twitter:image" content="https://fairdrones.it/assets/img/valle-social.jpg">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -77,22 +77,25 @@
       <div class="valle-testo">
         <h1 id="hero-title" class="display" data-rise>The drone service for your territory</h1>
         <p class="card-lead" data-rise>Resupply by cargo drone for mountain huts, alpine farms and hamlets, and a plan ready for when a road closes. Authorised local operators fly.</p>
-        <p class="card-actions" data-rise>
+        <p class="card-actions">
           <button type="button" class="btn btn-accent" data-chiudi>Close a road</button>
           <a href="#contatti-enti" class="textlink">Request a site visit</a>
         </p>
       </div>
 
       <div class="card valle-pannello" role="group" aria-label="Simulation: choose a route to close">
-        <p class="valle-tag">Simulation, sample data</p>
         <h2>Which route closes?</h2>
+        <p class="valle-tag">Simulation, sample data</p>
         <div class="valle-vie">
             <button type="button" data-via="s1" aria-pressed="false">Road 1</button>
             <button type="button" data-via="s2" aria-pressed="false">Road 2</button>
             <button type="button" data-via="t3" aria-pressed="false">Trail 3</button>
         </div>
+        <ul class="valle-legenda">
+          <li class="l-ok">Open</li><li class="l-no">Closed</li><li class="l-volo">By air only</li>
+        </ul>
         <div aria-live="polite">
-          <p class="valle-idle">Pick one, or two together. The valley shows who is cut off, how long they can hold out and how you reach them.</p>
+          <p class="valle-idle">Pick one, or two together. See who is cut off, how many days of supplies they have and how many flights it takes.</p>
           <div class="valle-esito" hidden>
             <div class="valle-dati"></div>
             <a href="#contatti-enti" class="btn btn-accent">Do this for your territory</a>
