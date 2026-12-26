@@ -5,7 +5,7 @@ CONTENUTO DELLA CARTELLA
   index.html            Homepage, pensata per l'ente: la simulazione della valle (si chiude
                         una strada e si vede chi resta isolato), cosa riceve l'ente, la
                         prova di una stagione, i tre servizi, invito agli operatori,
-                        "gia' al lavoro con", richiesta di proposta (i moduli sono qui;
+                        TEF e realta' in dialogo, richiesta di proposta (i moduli sono qui;
                         la scheda "Enti e aziende" e' aperta per prima)
   per-enti.html         Servizio per comuni, comunita' montane e parchi
   per-aziende.html      Servizio per utility, reti, impianti e cantieri
@@ -200,7 +200,7 @@ la riga di riserva. Poi cancellate il commento.
     finche' non c'e' una fonte con il metodo di calcolo.
   - Come decide il software: "demo online, in prova con un operatore
     partner" (oggi e' visibile solo "demo online").
-  - Con chi lavoriamo: riga "[N] rifugi partner in Val Codera" (va
+  - Con chi lavoriamo: riga "[N] rifugi interessati in Val Codera" (va
     scritto il numero al posto di [N]).
 
 LOGHI DEI COLLABORATORI
