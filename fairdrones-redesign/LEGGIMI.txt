@@ -2,12 +2,11 @@ FAIRDRONES — NUOVO SITO
 =======================
 
 CONTENUTO DELLA CARTELLA
-  index.html            Homepage, pensata per l'ente: la simulazione della valle (si chiude
-                        una strada e si vede chi resta isolato), cosa riceve l'ente, la
-                        prova di una stagione, i tre servizi, invito agli operatori,
-                        TEF e realta' in dialogo, richiesta di proposta (i moduli sono qui;
-                        la scheda "Enti e aziende" e' aperta per prima)
-  per-enti.html         Servizio per comuni, comunita' montane e parchi
+  index.html            Homepage generale: esempi di missione sulla valle, cosa facciamo,
+                        come funziona, per chi (enti, aziende, chi riceve, operatori),
+                        sicurezza, domande frequenti, moduli di contatto
+  per-enti.html         Servizio per comuni, comunita' montane e parchi, con la
+                        simulazione "E se una strada si chiude?"
   per-aziende.html      Servizio per utility, reti, impianti e cantieri
   consegne.html         Consegne per rifugi, alpeggi, borghi e isole (chi riceve)
   chi-siamo.html        Il progetto, team, collaboratori, TEF Ignition
@@ -17,8 +16,9 @@ CONTENUTO DELLA CARTELLA
   _redirects            Indirizzo dell'area riservata e redirect delle vecchie pagine
                         come-funziona.html e tecnologia.html
   assets/site.js        Script comune a tutte le pagine (tema, menu su telefono, moduli)
-  assets/valle.js       La simulazione in cima alla homepage. Persone, scorte e frana sono
-                        esempi inventati (elenco LUOGHI all'inizio del file). Immagini:
+  assets/valle.js       La valle. In homepage mostra quattro esempi di missione (elenco
+                        MISSIONI); in per-enti si chiude una strada (elenco LUOGHI:
+                        persone, scorte e frana sono esempi inventati). Immagini:
                         assets/img/valle*.webp, riprese dalla demo 3D. I crediti dei dati
                         (TINITALY, Copernicus, ESA, OpenStreetMap) sono obbligatori: non
                         toglierli finche' si usano queste immagini.
@@ -28,7 +28,7 @@ CONTENUTO DELLA CARTELLA
                         disegna da sola: per farla passare a destra di una sezione
                         aggiungi data-lato="dx" alla <section>.
   assets/style.css      Tutto lo stile del sito (vedi GRAFICA qui sotto)
-  assets/fonts/         Font Barlow e Barlow Semi Condensed (in locale, licenza OFL)
+  assets/fonts/         Font Poppins, lo stesso delle presentazioni (in locale, licenza OFL)
   assets/img/           Foto del team e immagini del sito. Logo:
                         logo-mark.svg             simbolo (F a due foglie), a colori
                         logo-fairdrones.svg       simbolo con la scritta, a colori

@@ -7,11 +7,10 @@
    - il verde lime e' solo per le azioni
    ========================================================================== */
 
-@font-face { font-family: 'Barlow'; font-weight: 400; font-display: swap; src: url('fonts/barlow-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Barlow'; font-weight: 500; font-display: swap; src: url('fonts/barlow-latin-500-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Barlow'; font-weight: 600; font-display: swap; src: url('fonts/barlow-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Barlow Semi Condensed'; font-weight: 500; font-display: swap; src: url('fonts/barlow-semi-condensed-latin-500-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Barlow Semi Condensed'; font-weight: 600; font-display: swap; src: url('fonts/barlow-semi-condensed-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 400; font-display: swap; src: url('fonts/poppins-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-display: swap; src: url('fonts/poppins-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-display: swap; src: url('fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 700; font-display: swap; src: url('fonts/poppins-latin-700-normal.woff2') format('woff2'); }
 
 /* --------------------------------------------------------------------------
    1. TOKEN
@@ -41,15 +40,15 @@
   --r: 6px;
   --lift: 0 1px 2px rgba(16, 58, 28, 0.06), 0 14px 36px rgba(16, 58, 28, 0.14);
 
-  --step-small: 1rem;
-  --step-body: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
-  --step-lead: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
-  --step-sub: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
-  --step-head: clamp(2.375rem, 1.5rem + 3.4vw, 4.5rem);
-  --step-display: clamp(2.875rem, 1.4rem + 5.4vw, 6rem);
+  --step-small: 0.9375rem;
+  --step-body: clamp(1rem, 0.97rem + 0.14vw, 1.0625rem);
+  --step-lead: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
+  --step-sub: clamp(1.3125rem, 1.15rem + 0.65vw, 1.6875rem);
+  --step-head: clamp(1.875rem, 1.35rem + 2.1vw, 3.25rem);
+  --step-display: clamp(2.25rem, 1.2rem + 3.7vw, 4.375rem);
 
-  --display: 'Barlow Semi Condensed', 'Arial Narrow', system-ui, sans-serif;
-  --text: 'Barlow', system-ui, sans-serif;
+  --display: 'Poppins', system-ui, sans-serif;
+  --text: 'Poppins', system-ui, sans-serif;
 
   /* il margine e' anche la corsia della rotta */
   --m: max(clamp(24px, 5.6vw, 88px), calc((100vw - 1320px) / 2));
@@ -91,7 +90,7 @@ a { color: inherit; }
 ul, ol { list-style: none; }
 p { text-wrap: pretty; }
 h1, h2, h3, .display { font-family: var(--display); font-weight: 600; line-height: 1.12; text-wrap: balance; }
-.head { font-size: var(--step-head); line-height: 1; letter-spacing: -0.012em; }
+.head { font-size: var(--step-head); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
 .head br, .coupon-title br { display: none; }
 :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 2px; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
@@ -153,7 +152,7 @@ h1, h2, h3, .display { font-family: var(--display); font-weight: 600; line-heigh
 .wordmark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; justify-self: start; }
 .wordmark .wm-mark { height: 36px; width: auto; flex: none; }
 .wordmark .wm-word { height: 17px; width: auto; flex: none; }
-.toplinks { display: flex; gap: clamp(18px, 2.2vw, 32px); font-weight: 600; font-size: 1.0625rem; white-space: nowrap; }
+.toplinks { display: flex; gap: clamp(16px, 2vw, 30px); font-weight: 500; font-size: 1rem; white-space: nowrap; }
 .toplinks a { padding-block: 6px; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.25s var(--ease); }
 .toplinks a:hover, .toplinks a[aria-current="page"] { background-size: 100% 2px; }
 .topactions { justify-self: end; display: flex; align-items: center; gap: 10px; }
@@ -222,8 +221,8 @@ h1, h2, h3, .display { font-family: var(--display); font-weight: 600; line-heigh
 .carta-sentiero { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
 .carta-base, .carta-arrivo { fill: var(--giallo); stroke: var(--bordo); stroke-width: 3; vector-effect: non-scaling-stroke; }
 .carta-base { fill: #fff; }
-.carta text { font: 600 calc(26px * var(--k))/1 var(--display); fill: var(--ink); stroke: var(--ground); stroke-width: 6; vector-effect: non-scaling-stroke; paint-order: stroke; stroke-linejoin: round; }
-.carta .carta-nome { font-size: calc(34px * var(--k)); font-weight: 500; fill: var(--ink-soft); }
+.carta text { font: 600 calc(23px * var(--k))/1 var(--display); fill: var(--ink); stroke: var(--ground); stroke-width: 6; vector-effect: non-scaling-stroke; paint-order: stroke; stroke-linejoin: round; }
+.carta .carta-nome { font-size: calc(29px * var(--k)); font-weight: 500; fill: var(--ink-soft); }
 .js .carta-volo { animation: vola 1.8s 0.3s var(--ease) backwards; }
 @keyframes vola { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
 
@@ -233,7 +232,7 @@ h1, h2, h3, .display { font-family: var(--display); font-weight: 600; line-heigh
 .sheet-stack > .hero, .sheet-stack > .page-hero { position: relative; isolation: isolate; overflow: hidden; }
 .sheet-stack > .page-hero { min-height: min(720px, 86svh); padding-block: 150px 72px; display: grid; align-items: center; border-bottom: 1px solid var(--line); }
 .page-hero-body { row-gap: 28px; }
-.page-hero h1 { grid-column: 1 / 8; font-size: var(--step-display); line-height: 0.96; letter-spacing: -0.015em; }
+.page-hero h1 { grid-column: 1 / 8; font-size: var(--step-display); font-weight: 700; line-height: 1.06; letter-spacing: -0.025em; }
 .page-hero-side, .page-hero-body > .page-hero-lead { grid-column: 1 / 6; }
 .page-hero-side { display: grid; gap: 20px; justify-items: start; }
 .page-hero-lead { font-size: var(--step-lead); line-height: 1.4; }
@@ -308,7 +307,8 @@ h1, h2, h3, .display { font-family: var(--display); font-weight: 600; line-heigh
 .is-dark .svc-card:not(:hover) { background: #1c4a2a; }
 .svc-card:nth-child(2) { margin-right: 7%; }
 .svc-card:nth-child(3) { margin-right: 3%; }
-.svc-card h3 { grid-column: 1; font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem); line-height: 1.02; }
+.svc-card:nth-child(4) { margin-right: 10%; }
+.svc-card h3 { grid-column: 1; font-size: clamp(1.375rem, 1.1rem + 1.05vw, 2rem); line-height: 1.15; }
 .win-who { grid-column: 1; color: #c9e58b; font-weight: 600; margin-bottom: 6px; }
 .svc-card p:not(.win-who) { grid-column: 2; grid-row: 1 / 3; color: #d5e2d8; }
 .svc-link { grid-column: 3; grid-row: 1 / 3; display: grid; place-items: center; width: 56px; height: 56px; font-size: 0; color: inherit; }
@@ -356,7 +356,7 @@ h1, h2, h3, .display { font-family: var(--display); font-weight: 600; line-heigh
 .strengths .grid { padding-left: 0; align-items: center; }
 .strengths-photo { grid-column: 1 / 6; grid-row: 1; align-self: stretch; min-height: 520px; }
 .menu-sheet { grid-column: 6 / 13; grid-row: 1; padding-left: clamp(0px, 3vw, 48px); }
-.menu-title { font-size: var(--step-head); line-height: 1; margin-bottom: 28px; }
+.menu-title { font-size: var(--step-head); font-weight: 700; line-height: 1.12; margin-bottom: 28px; }
 .versus { width: 100%; border-collapse: collapse; }
 .versus th, .versus td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; color: var(--ink-soft); }
 .versus thead th { border-bottom: 3px solid var(--ink); font: 600 1.25rem/1.2 var(--display); color: var(--ink); }
@@ -520,6 +520,9 @@ h1, h2, h3, .display { font-family: var(--display); font-weight: 600; line-heigh
   .partner-logo { width: 64px; }
   .versus { font-size: 1rem; }
   .btn { width: 100%; }
+  .bar .btn { padding-inline: 10px; font-size: 0.875rem; }
+  .bar { column-gap: 8px; }
+  .bar nav { gap: 8px; }
   .topbar .btn, .bar .btn { width: auto; }
 }
 
@@ -532,7 +535,7 @@ h1, h2, h3, .display { font-family: var(--display); font-weight: 600; line-heigh
 .bar nav a:not(.btn):hover { color: var(--accent-text); }
 .legal { padding: clamp(24px, 5vw, 64px) var(--m) var(--section); }
 .legal .wrap { max-width: 780px; margin-inline: auto; }
-.legal h1 { font-size: var(--step-head); line-height: 1; margin-bottom: 14px; }
+.legal h1 { font-size: var(--step-head); font-weight: 700; line-height: 1.12; margin-bottom: 14px; }
 .legal .updated { color: var(--ink-soft); margin-bottom: 36px; }
 .legal h2 { font-size: var(--step-sub); margin: 48px 0 12px; }
 .legal h3 { font-size: var(--step-lead); margin: 28px 0 8px; }
@@ -563,8 +566,8 @@ h1, h2, h3, .display { font-family: var(--display); font-weight: 600; line-heigh
 }
 
 /* --------------------------------------------------------------------------
-   12. LA VALLE: simulazione in cima alla homepage
-   Giallo = raggiungibile solo in volo, rosso = via chiusa. Solo qui.
+   12. LA VALLE: esempi di missione in homepage (.valle), strade da chiudere in per-enti (.simula)
+   Giallo = in volo, rosso = via chiusa.
    Il palco ha sempre le proporzioni dell'immagine: strade e luoghi restano al loro posto.
    -------------------------------------------------------------------------- */
 .sheet-stack > .valle {
@@ -664,7 +667,7 @@ h1, h2, h3, .display { font-family: var(--display); font-weight: 600; line-heigh
 }
 .valle-fondo > * { pointer-events: auto; }
 .valle-testo { padding-bottom: 12px; }
-.valle h1 { font-size: clamp(3rem, 1rem + 3.9vw, 5.25rem); line-height: 0.98; letter-spacing: -0.015em; max-width: 19ch; }
+.valle h1 { font-size: clamp(2.5rem, 0.9rem + 3vw, 4.125rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; max-width: 17ch; }
 .valle .card-lead { margin-top: 20px; max-width: 46ch; font-size: var(--step-lead); line-height: 1.4; color: #eef4ee; }
 .valle .card-actions { margin-top: 24px; }
 
@@ -714,13 +717,34 @@ h1, h2, h3, .display { font-family: var(--display); font-weight: 600; line-heigh
 .valle-fonti { grid-column: 1 / -1; font-size: 0.75rem; line-height: 1.4; color: #cddacd; }
 html:not(.js) .valle-pannello, html:not(.js) [data-chiudi] { display: none; }
 
+/* homepage: quattro esempi di missione */
+.valle-missioni { grid-template-columns: 1fr 1fr; }
+.valle-vie button[data-missione][aria-pressed="true"] { background: var(--giallo); color: #103a1c; }
+.valle-missione p { font-size: var(--step-small); line-height: 1.5; color: var(--ink-soft); }
+.valle-missione p b { display: block; margin-bottom: 4px; font-weight: 600; font-size: 1.125rem; color: var(--ink); }
+.valle-missione a { display: inline-block; margin-top: 12px; }
+.valle-pannello .textlink:hover { color: var(--accent-text); }
+.valle-stage .rotta.quieta { stroke: #fff; stroke-width: 2; stroke-dasharray: 2 7; opacity: 0.85; animation: none; }
+
+/* pagina enti: la stessa valle dentro il foglio, con le strade da chiudere */
+.simula h2 { grid-column: 1 / 7; }
+.simula-lead { grid-column: 7 / 13; font-size: var(--step-lead); line-height: 1.45; color: var(--ink-soft); }
+.simula .grid { align-items: start; }
+.simula .valle-stage { grid-column: 1 / 8; position: relative; top: auto; left: auto; width: 100%; aspect-ratio: 11 / 9; transform: none; z-index: 0; border-radius: var(--r); overflow: hidden; }
+.simula.attiva .valle-foto { filter: brightness(0.72) saturate(0.8); }
+.simula .valle-pannello { display: block; grid-column: 8 / 13; box-shadow: none; border: 2px solid var(--ink); }
+.simula .valle-pannello h3 { font-size: 1.375rem; }
+.simula .valle-fonti { color: var(--ink-soft); }
+
 /* portatili bassi: la valle sale un poco, cosi' il pannello non copre i luoghi */
 @media (min-width: 1241px) and (max-height: 880px) {
-  .valle-stage { top: -56px; width: max(100%, calc((var(--hh) + 56px) * 1.6)); }
+  .valle .valle-stage { top: -56px; width: max(100%, calc((var(--hh) + 56px) * 1.6)); }
   .valle-ordine span { display: inline; }
-  .valle-pannello { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: baseline; padding: 16px 24px 20px; }
-  .valle-pannello > :not(h2, .valle-tag) { grid-column: 1 / -1; min-width: 0; }
+  .valle .valle-pannello { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: baseline; padding: 16px 24px 20px; }
+  .valle .valle-pannello > :not(h2, .valle-tag) { grid-column: 1 / -1; min-width: 0; }
   .valle-pannello .valle-vie { margin: 10px 0; }
+  .valle .valle-pannello h2 { white-space: nowrap; }
+  .valle .valle-tag { font-size: 0.8125rem; }
 }
 /* Sotto i 1240px: titolo, valle, pannello, uno sotto l'altro. La valle resta accanto ai pulsanti. */
 @media (max-width: 1240px) {
@@ -729,26 +753,31 @@ html:not(.js) .valle-pannello, html:not(.js) [data-chiudi] { display: none; }
   .valle-fondo { display: contents; }
   .valle-testo { order: 1; padding: 120px var(--m) 36px; }
   .valle h1 { max-width: 18ch; }
-  .valle-stage { order: 2; position: relative; left: 0; width: 100%; transform: none; z-index: 0; scroll-margin-top: 12px; }
-  .valle-pannello { order: 3; align-self: stretch; margin: -40px var(--m) 0; position: relative; }
-  .valle-fonti { order: 4; padding: 20px var(--m) 0; }
+  .valle .valle-stage { order: 2; position: relative; left: 0; width: 100%; transform: none; z-index: 0; scroll-margin-top: 12px; }
+  .valle .valle-pannello { order: 3; align-self: stretch; margin: -40px var(--m) 0; position: relative; }
+  .valle .valle-fonti { order: 4; padding: 20px var(--m) 0; }
+}
+@media (max-width: 1000px) {
+  .simula h2, .simula-lead, .simula .valle-stage, .simula .valle-pannello { grid-column: 1 / -1; }
 }
 @media (max-width: 700px) {
   .valle-testo { padding-top: 104px; }
-  .valle h1 { font-size: clamp(2.5rem, 12vw, 3.75rem); }
-  .valle-stage { aspect-ratio: 11 / 9; }
+  .valle h1 { font-size: clamp(2.125rem, 9.6vw, 3.25rem); }
+  .valle .valle-stage { aspect-ratio: 11 / 9; }
   .valle-stage .rotta { stroke-width: 5; }
-  .valle-pannello { margin-top: -28px; padding: 18px 18px 20px; }
+  .valle .valle-pannello { margin-top: -28px; padding: 18px 18px 20px; }
   .valle-dati { column-gap: 16px; }
   .valle-grande b { font-size: 3.75rem; }
   .pin { padding: 4px 8px 5px; font-size: 0.8125rem; }
   .via-ok, .via-oltre { stroke-width: 2.25; }
-  .pin-lago { transform: translate(-22%, calc(-100% - 14px)); }
-  .pin-lago::after { left: calc(22% - 5px); }
   .pin-malga { transform: translate(-60%, calc(-100% - 14px)); }
   .pin-malga::after { left: calc(60% - 5px); }
-  /* il rifugio est sta piu' in alto, con un filo: altrimenti copre l'alpeggio */
-  .pin-cresta { transform: translate(-82%, calc(-100% - 58px)); }
-  .pin-cresta::after { left: calc(82% - 5px); top: calc(100% + 53px); }
-  .pin-cresta::before { content: ""; position: absolute; left: calc(82% - 1px); top: 100%; width: 2px; height: 54px; background: inherit; }
 }
+
+/* Inquadratura stretta: i luoghi ai bordi tengono l'etichetta dentro la foto.
+   Il rifugio est sta piu' in alto, con un filo: altrimenti copre l'alpeggio. */
+.valle-stretta .pin-lago { transform: translate(-22px, calc(-100% - 14px)); }
+.valle-stretta .pin-lago::after { left: 17px; }
+.valle-stretta .pin-cresta { transform: translate(calc(-100% + 17px), calc(-100% - 58px)); }
+.valle-stretta .pin-cresta::after { left: calc(100% - 22px); top: calc(100% + 53px); }
+.valle-stretta .pin-cresta::before { content: ""; position: absolute; left: calc(100% - 18px); top: 100%; width: 2px; height: 54px; background: inherit; }

@@ -26,8 +26,8 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script>
   // Applica il tema salvato prima del rendering (evita il flash)
@@ -36,6 +36,7 @@
 </script>
 <script src="assets/site.js" defer></script>
 <script src="assets/rotta.js" defer></script>
+<script src="assets/valle.js" defer></script>
 </head>
 <body data-page="enti">
 
@@ -71,7 +72,7 @@
       <div class="page-hero-side" data-rise>
         <p class="page-hero-lead">Per comuni, comunità montane e parchi: consegne e collegamenti con le zone isolate. Un solo referente, operatori autorizzati del territorio.</p>
         <p><a href="./#contatti-enti" class="btn btn-accent">Richiedi un sopralluogo</a></p>
-        <p><a href="./" class="textlink">Prova la simulazione: chiudi una strada</a></p>
+        <p><a href="#simulazione" class="textlink">E se una strada si chiude? Prova la simulazione</a></p>
         <p class="page-hero-proof">Prima stagione in preparazione nelle Alpi lombarde, con 10 rifugi interessati in Val Codera.</p>
       </div>
     </div>
@@ -97,6 +98,35 @@
       <li class="pillar"><h3>Nessuna flotta da comprare</h3><p>Volano operatori autorizzati del territorio. Non compri droni e non assumi piloti; l'attrezzatura a terra è minima e cofinanziabile.</p><p class="pillar-detail">Zero droni di proprietà</p></li>
       <li class="pillar"><h3>Ogni volo, scritto</h3><p>Voli, chili e rinunce con ora e motivo: un registro pronto per verifiche e rendiconti, e un rapporto a fine stagione.</p><p class="pillar-detail">Anche i voli che non partono</p></li>
     </ul>
+  </section>
+
+  <!-- LA SIMULAZIONE: si chiude una strada (assets/valle.js, modo "strade") -->
+  <section class="simula" id="simulazione" data-valle="strade" data-lato="dx" aria-labelledby="sim-title">
+    <div class="grid">
+      <h2 id="sim-title" class="display head" data-rise>E se una strada si chiude?</h2>
+      <p class="simula-lead" data-rise>Con il servizio già avviato, il piano è pronto prima: chi dipende da una sola strada, in che ordine rifornirlo, con quanti voli. Prova a chiuderne una.</p>
+      <div class="valle-stage"><img class="valle-foto" src="assets/img/valle-m.webp" width="1100" height="900" alt="Una valle alpina vista dall'alto: il paese sul fondo, i boschi e le strade che salgono verso i luoghi in quota" loading="lazy"></div>
+    <div class="card valle-pannello" role="group" aria-label="Simulazione: scegli una via da chiudere">
+      <h3>Quale via si chiude?</h3>
+      <p class="valle-tag">Simulazione, dati di esempio</p>
+      <div class="valle-vie">
+          <button type="button" data-via="s1" aria-pressed="false">Strada 1</button>
+          <button type="button" data-via="s2" aria-pressed="false">Strada 2</button>
+          <button type="button" data-via="t3" aria-pressed="false">Sentiero 3</button>
+      </div>
+      <ul class="valle-legenda">
+        <li class="l-ok">Aperta</li><li class="l-no">Chiusa</li><li class="l-volo">Solo in volo</li>
+      </ul>
+      <div aria-live="polite">
+        <p class="valle-idle">Scegline una, anche due insieme. Vedi chi resta isolato, per quanti giorni ha scorte e quanti voli servono.</p>
+        <div class="valle-esito" hidden>
+          <div class="valle-dati"></div>
+          <a href="./#contatti-enti" class="btn btn-accent">Fallo sul tuo territorio</a>
+        </div>
+      </div>
+    </div>
+      <p class="valle-fonti">Persone, scorte e frana sono ipotetiche; 3 kg al giorno a persona, 37 kg a volo. Rilievo TINITALY 1.1, INGV, CC BY 4.0. Contiene dati Copernicus Sentinel 2026 modificati. © ESA WorldCover 2021. © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+    </div>
   </section>
 
   <!-- LA PROVA: una stagione, un solo luogo -->
