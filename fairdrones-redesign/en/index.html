@@ -26,8 +26,8 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   // Applica il tema salvato prima del rendering (evita il flash)
@@ -35,6 +35,7 @@
   document.documentElement.classList.add('js');
 </script>
 <script src="../assets/site.js" defer></script>
+<script src="../assets/rotta.js" defer></script>
 <script src="../assets/valle.js" defer></script>
 </head>
 <body data-page="home">
@@ -130,7 +131,7 @@
   </section>
 
   <!-- LA PROVA: una stagione, un solo luogo -->
-  <section class="prova" id="prova" aria-labelledby="prova-title">
+  <section class="prova" data-lato="dx" id="prova" aria-labelledby="prova-title">
     <div class="grid">
       <figure class="ph prova-foto" data-rise><img src="../assets/img/valle-drone.webp" width="1120" height="1260" alt="A cargo drone with a slung load above an Alpine valley, image from our simulation" loading="lazy"></figure>
       <div class="prova-testo">
@@ -150,29 +151,29 @@
     </div>
   </section>
 
-  <!-- I TRE SERVIZI -->
+  <!-- I TRE SERVIZI: i cartelli del sentiero -->
   <section class="services" id="servizi" aria-labelledby="svc-title">
     <div class="grid">
       <h2 id="svc-title" class="display head pillars-title" data-rise>A service for every need</h2>
     </div>
     <ul class="svc-grid">
-      <li class="svc-card svc-card-key" data-rise>
+      <li class="svc-card" data-rise>
         <p class="win-who">For local authorities</p>
         <h3>Isolated areas, connected</h3>
         <p>Municipalities, mountain communities and parks: one counterpart, authorised operators, no fleet to buy.</p>
-        <a href="for-authorities.html" class="btn btn-accent">See the service for authorities</a>
+        <a href="for-authorities.html" class="svc-link">See the service for authorities <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
       </li>
       <li class="svc-card" data-rise>
         <p class="win-who">For companies</p>
         <h3>High-altitude and remote work</h3>
         <p>Utilities, networks, plants and building sites: materials and inspections where ground vehicles cannot reach.</p>
-        <a href="for-companies.html" class="btn btn-accent">See the service for companies</a>
+        <a href="for-companies.html" class="svc-link">See the service for companies <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
       </li>
       <li class="svc-card" data-rise>
         <p class="win-who">For recipients</p>
         <h3>Deliveries where the road ends</h3>
         <p>Mountain huts, alpine farms, villages and small islands: medicines, food and materials, booked in a few steps.</p>
-        <a href="deliveries.html" class="btn btn-accent">See deliveries</a>
+        <a href="deliveries.html" class="svc-link">See deliveries <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></a>
       </li>
     </ul>
   </section>
@@ -199,7 +200,7 @@
     </div>
   </section>
 
-  <!-- CONTATTI: il coupon da ritagliare -->
+  <!-- CONTATTI: qui la rotta atterra -->
   <section id="contatti" class="contact" aria-labelledby="contatti-title">
     <div class="contact-head">
       <h2 id="contatti-title" class="display head" data-rise>Request a<br> proposal</h2>
@@ -231,13 +232,13 @@
           <input type="hidden" name="tipo" value="Delivery">
           <input type="hidden" name="lingua" value="EN">
           <input type="text" name="bot-field" class="hp" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
-          <label class="sr" for="rifugio-nome">Full name</label>
-          <input type="text" id="rifugio-nome" name="nome" placeholder="Full name" autocomplete="name" required>
-          <label class="sr" for="rifugio-struttura">Facility or place</label>
+          <label for="rifugio-nome">Full name</label>
+          <input type="text" id="rifugio-nome" name="nome" autocomplete="name" required>
+          <label for="rifugio-struttura">Facility or place</label>
           <input type="text" id="rifugio-struttura" name="rifugio" placeholder="Facility or place (hut, village, island, site…)" required>
-          <label class="sr" for="rifugio-email">Email</label>
-          <input type="email" id="rifugio-email" name="email" placeholder="Email" autocomplete="email" required>
-          <label class="sr" for="rifugio-messaggio">Message / Request</label>
+          <label for="rifugio-email">Email</label>
+          <input type="email" id="rifugio-email" name="email" autocomplete="email" required>
+          <label for="rifugio-messaggio">Message / Request</label>
           <textarea id="rifugio-messaggio" name="messaggio" placeholder="What do you need, and how often?"></textarea>
           <button type="submit" class="btn btn-submit">Send request</button>
           <p class="form-note">By sending this form you accept our <a href="../privacy-policy.html">Privacy Policy (Italian)</a>.</p>
@@ -262,27 +263,27 @@
           <input type="hidden" name="tipo" value="Drone operator">
           <input type="hidden" name="lingua" value="EN">
           <input type="text" name="bot-field" class="hp" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
-          <label class="sr" for="operatore-nome">Full name</label>
-          <input type="text" id="operatore-nome" name="nome" placeholder="Full name" autocomplete="name" required>
-          <label class="sr" for="operatore-azienda">Drone operator / Company</label>
-          <input type="text" id="operatore-azienda" name="azienda" placeholder="Drone operator or company" autocomplete="organization" required>
-          <label class="sr" for="operatore-email">Email</label>
-          <input type="email" id="operatore-email" name="email" placeholder="Email" autocomplete="email" required>
-          <label class="sr" for="operatore-mezzi">Aircraft</label>
+          <label for="operatore-nome">Full name</label>
+          <input type="text" id="operatore-nome" name="nome" autocomplete="name" required>
+          <label for="operatore-azienda">Drone operator / Company</label>
+          <input type="text" id="operatore-azienda" name="azienda" autocomplete="organization" required>
+          <label for="operatore-email">Email</label>
+          <input type="email" id="operatore-email" name="email" autocomplete="email" required>
+          <label for="operatore-mezzi">Aircraft</label>
           <select id="operatore-mezzi" name="mezzi">
             <option value="" selected>Which drones do you use?</option>
             <option>Cargo drones</option>
             <option>Survey and inspection drones</option>
             <option>Other</option>
           </select>
-          <label class="sr" for="operatore-stato">Authorisation</label>
+          <label for="operatore-stato">Authorisation</label>
           <select id="operatore-stato" name="stato">
             <option value="" selected>What is your authorisation status?</option>
             <option>Already authorised in the Specific category</option>
             <option>Authorisation in progress</option>
             <option>Not yet</option>
           </select>
-          <label class="sr" for="operatore-messaggio">Message</label>
+          <label for="operatore-messaggio">Message</label>
           <textarea id="operatore-messaggio" name="messaggio" placeholder="Where do you operate, and what would you like to do in the mountains?"></textarea>
           <button type="submit" class="btn btn-submit">Apply as a drone operator</button>
           <p class="form-note">By sending this form you accept our <a href="../privacy-policy.html">Privacy Policy (Italian)</a>.</p>
@@ -306,13 +307,13 @@
           <input type="hidden" name="tipo" value="Public body / Company">
           <input type="hidden" name="lingua" value="EN">
           <input type="text" name="bot-field" class="hp" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
-          <label class="sr" for="azienda-nome">Full name</label>
-          <input type="text" id="azienda-nome" name="nome" placeholder="Full name" autocomplete="name" required>
-          <label class="sr" for="azienda-societa">Company / Organisation</label>
-          <input type="text" id="azienda-societa" name="azienda" placeholder="Public body, company or organisation" autocomplete="organization" required>
-          <label class="sr" for="azienda-email">Work email</label>
-          <input type="email" id="azienda-email" name="email" placeholder="Work email" autocomplete="email" required>
-          <label class="sr" for="azienda-messaggio">Proposal / Collaboration idea</label>
+          <label for="azienda-nome">Full name</label>
+          <input type="text" id="azienda-nome" name="nome" autocomplete="name" required>
+          <label for="azienda-societa">Company / Organisation</label>
+          <input type="text" id="azienda-societa" name="azienda" autocomplete="organization" required>
+          <label for="azienda-email">Work email</label>
+          <input type="email" id="azienda-email" name="email" autocomplete="email" required>
+          <label for="azienda-messaggio">Proposal / Collaboration idea</label>
           <textarea id="azienda-messaggio" name="messaggio" placeholder="Tell us about the territory and what is needed"></textarea>
           <button type="submit" class="btn btn-submit">Request a proposal</button>
           <p class="form-note">By sending this form you accept our <a href="../privacy-policy.html">Privacy Policy (Italian)</a>.</p>
@@ -323,7 +324,7 @@
   </section>
 </main>
 
-<!-- FOOTER: il retro della bolla, scoperto dalla pagina che sale -->
+<!-- FOOTER: continua lo stesso fondo scuro dei contatti -->
 <footer class="curtain">
   <div class="back-card">
     <div class="back-left">
@@ -332,7 +333,6 @@
       <p>For enquiries and partnerships, write to us: we will reply as soon as possible.</p>
     </div>
     <div class="back-right">
-      <img class="stamp" src="../assets/img/flycart-1200.jpg" width="1200" height="657" alt="" loading="lazy">
       <ul class="back-links">
         <li><a href="mailto:info@fairdrones.it">info@fairdrones.it</a></li>
         <li><a href="for-authorities.html">Authorities</a></li>
@@ -346,6 +346,7 @@
       </ul>
     </div>
     <p class="imprint">© 2026 FairDrones</p>
+    <p class="fonti">Contour lines: Val Codera, every 100 m. Example route. Elevation data: EU-DEM, produced using Copernicus data and information funded by the European Union; SRTM, courtesy of the U.S. Geological Survey.</p>
   </div>
 </footer>
 
