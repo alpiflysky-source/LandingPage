@@ -146,9 +146,8 @@ h1, h2, h3, .display { font-family: var(--display); font-weight: 600; line-heigh
   gap: 16px;
   padding: 24px var(--m);
 }
-.hero .topbar { color: #fff; }
-.hero .topbar .btn-ink { background: #fff; color: #103a1c; }
-.hero .topbar .btn-ink:hover { background: var(--accent); }
+/* homepage: la barra sta su fondo chiaro, cosi' il logo tiene i suoi due verdi anche sopra la foto */
+.hero .topbar { padding-block: 16px; background: var(--ground); color: var(--ink); }
 .wordmark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; justify-self: start; }
 .wordmark .wm-mark { height: 36px; width: auto; flex: none; }
 .wordmark .wm-word { height: 17px; width: auto; flex: none; }
