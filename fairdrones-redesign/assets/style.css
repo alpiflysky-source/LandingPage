@@ -2924,3 +2924,250 @@ p {
   .page-hero-side, .svc-problem h2, .svc-pains, .faq h2, .faq-list, .op-title, .op-side { grid-column: 1 / -1; }
   .svc-grid, .pillars-grid.pillars-3 { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* --------------------------------------------------------------------------
+   38. LA VALLE: simulazione in cima alla homepage
+   Giallo = raggiungibile solo in volo, rosso = via chiusa. Solo qui.
+   Il palco ha sempre le proporzioni dell'immagine: strade e luoghi restano al loro posto.
+   -------------------------------------------------------------------------- */
+.valle {
+  --giallo: #ffcf33;
+  --rosso: #d93a22;
+  --hh: clamp(800px, 100svh, 67vw);
+  display: block;
+  min-height: var(--hh);
+  padding: 0;
+  background: #1b3320;
+  color: #fff;
+}
+.valle-stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(100%, calc(var(--hh) * 1.6));
+  aspect-ratio: 1.6;
+  transform: translateX(-50%);
+  z-index: -2;
+}
+.valle-foto { width: 100%; height: 100%; max-width: none; transition: filter 0.9s var(--ease); }
+.valle.attiva .valle-foto { filter: brightness(0.72) saturate(0.8); }
+.valle::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(rgba(10, 30, 16, 0), rgba(10, 30, 16, 0.78) 62%); /* taste-skill-ignore: velo neutro sotto il testo sulla foto */
+  z-index: -1;
+  pointer-events: none;
+}
+.valle-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.valle-stage path { fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.via-ombra { stroke: rgba(8, 24, 14, 0.55); stroke-width: 6; }
+.via-ok, .via-oltre { stroke: #fff; stroke-width: 3; transition: stroke 0.4s; }
+.via-sentiero .via-ok, .via-sentiero .via-oltre { stroke-dasharray: 2 6; }
+.via-tocco { stroke: transparent; stroke-width: 30; cursor: pointer; pointer-events: stroke; }
+.via:hover .via-ok, .via:hover .via-oltre { stroke-width: 5; }
+.via.chiusa .via-oltre, .via.persa .via-ok, .via.persa .via-oltre { stroke: #ff6a50; stroke-dasharray: 3 7; }
+.frana { opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.frana circle { fill: var(--rosso); stroke: #fff; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.frana path { stroke: #fff; stroke-width: 3; }
+.chiusa .frana { opacity: 1; }
+.valle-stage .rotta {
+  vector-effect: none;
+  stroke: var(--giallo);
+  stroke-width: 3;
+  animation: rotta 0.9s calc(0.5s + var(--n) * 0.18s) var(--ease) backwards;
+}
+/* a fine animazione la linea torna continua, senza tratteggio */
+@keyframes rotta { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+.drone { fill: #fff; stroke: #10210f; stroke-width: 2; vector-effect: non-scaling-stroke; animation: compare 0.3s calc(1.3s + var(--n) * 0.18s) both; }
+.base { fill: #10210f; stroke: var(--giallo); stroke-width: 3; vector-effect: non-scaling-stroke; }
+@keyframes compare { from { opacity: 0; } }
+
+.pin {
+  position: absolute;
+  padding: 7px 12px 8px;
+  border-radius: 10px;
+  background: #fff;
+  color: #10210f;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 14px));
+  transition: background-color 0.35s calc(0.25s + var(--n, 0) * 0.18s);
+  pointer-events: none;
+}
+.pin::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 5px);
+  top: calc(100% + 9px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: inherit;
+  box-shadow: 0 0 0 2px rgba(8, 24, 14, 0.6);
+}
+.pin b { display: block; font-weight: 600; }
+.pin.solo-volo { background: var(--giallo); }
+/* sul bordo destro: l'etichetta pende verso l'interno */
+.pin-cresta { transform: translate(-72%, calc(-100% - 14px)); }
+.pin-cresta::after { left: calc(72% - 5px); }
+.pin-prato { transform: translate(-50%, 14px); }
+.pin-prato::after { top: auto; bottom: calc(100% + 9px); }
+
+.valle-fondo {
+  position: relative;
+  min-height: var(--hh);
+  padding: 0 var(--m) 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 460px;
+  column-gap: clamp(32px, 6vw, 96px);
+  align-items: end;
+  align-content: end;
+  row-gap: 20px;
+  pointer-events: none;
+}
+.valle-fondo > * { pointer-events: auto; }
+.valle-testo { padding-bottom: 12px; }
+.valle h1 { font-size: clamp(2.5rem, 1rem + 3.4vw, 4.25rem); max-width: 15ch; }
+.valle .card-lead { margin-top: 20px; max-width: 52ch; color: #e6eee6; }
+.valle .card-actions { margin-top: 24px; }
+.valle .textlink:hover { color: var(--giallo); }
+.btn-giallo { background: #ffcf33; color: #10210f; }
+.btn-giallo:hover { background: #fff; color: #10210f; }
+
+.valle-pannello { padding: 20px 24px 24px; }
+.valle-tag { font-size: var(--step-small); color: var(--ink-soft); }
+.valle-pannello h2 { margin-top: 4px; font-size: 1.375rem; }
+.valle-vie { margin: 16px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.valle-vie button {
+  min-height: 48px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font: 600 var(--step-small)/1.2 var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.valle-vie button:hover { background: var(--line); }
+.valle-vie button[aria-pressed="true"] { background: #c8311b; color: #fff; }
+.valle-idle { font-size: var(--step-small); line-height: 1.5; color: var(--ink-soft); }
+.valle-dati { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 24px; align-items: center; }
+.valle-grande { font: 600 var(--step-small)/1.2 var(--display); }
+.valle-grande b { display: block; font-weight: 600; font-size: 4.5rem; line-height: 0.95; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.valle-dati li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  padding: 8px 0;
+  font-size: var(--step-small);
+  line-height: 1.3;
+}
+.valle-dati li + li { border-top: 1px solid var(--line); }
+.valle-dati li b { font: 600 1.375rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.valle-ordine { grid-column: 1 / -1; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: var(--step-small); line-height: 1.4; font-weight: 600; }
+.valle-ordine span { display: block; font-weight: 400; color: var(--ink-soft); }
+.valle-esito .btn { margin-top: 16px; width: 100%; }
+.valle-fonti { grid-column: 1 / -1; font-size: 0.75rem; line-height: 1.4; color: #cddacd; }
+html:not(.js) .valle-pannello, html:not(.js) .btn-giallo { display: none; }
+
+/* portatili bassi: la valle sale un poco, cosi' il pannello non copre i luoghi */
+@media (min-width: 1241px) and (max-height: 880px) {
+  .valle-stage { top: -56px; width: max(100%, calc((var(--hh) + 56px) * 1.6)); }
+  .valle-ordine span { display: inline; }
+}
+/* Sotto i 1240px: titolo, valle, pannello, uno sotto l'altro. La valle resta accanto ai pulsanti. */
+@media (max-width: 1240px) {
+  .valle { min-height: 0; display: flex; flex-direction: column; padding-bottom: 24px; background: var(--deep); }
+  .valle::after, .valle::before { display: none; }
+  .valle-fondo { display: contents; }
+  .valle-testo { order: 1; padding: 120px var(--m) 36px; }
+  .valle h1 { max-width: 18ch; }
+  .valle-stage { order: 2; position: relative; left: 0; width: 100%; transform: none; z-index: 0; scroll-margin-top: 12px; }
+  .valle-pannello { order: 3; align-self: stretch; margin: -40px var(--m) 0; position: relative; }
+  .valle-fonti { order: 4; padding: 20px var(--m) 0; }
+}
+@media (max-width: 700px) {
+  .valle-testo { padding-top: 104px; }
+  .valle h1 { font-size: clamp(2rem, 9.4vw, 3rem); }
+  .valle-stage { aspect-ratio: 11 / 9; }
+  .valle-stage .rotta { stroke-width: 5; }
+  .valle-pannello { margin-top: -28px; padding: 18px 18px 20px; }
+  .valle-dati { column-gap: 16px; }
+  .valle-grande b { font-size: 3.75rem; }
+  .pin { padding: 4px 8px 5px; font-size: 0.75rem; border-radius: 8px; }
+  .via-ok, .via-oltre { stroke-width: 2.25; }
+  .pin-lago { transform: translate(-22%, calc(-100% - 14px)); }
+  .pin-lago::after { left: calc(22% - 5px); }
+  .pin-malga { transform: translate(-60%, calc(-100% - 14px)); }
+  .pin-malga::after { left: calc(60% - 5px); }
+  /* il rifugio est sta piu' in alto, con un filo: altrimenti copre l'alpeggio */
+  .pin-cresta { transform: translate(-82%, calc(-100% - 58px)); }
+  .pin-cresta::after { left: calc(82% - 5px); top: calc(100% + 53px); }
+  .pin-cresta::before { content: ""; position: absolute; left: calc(82% - 1px); top: 100%; width: 2px; height: 54px; background: inherit; }
+}
+
+/* --------------------------------------------------------------------------
+   39. COSA RICEVE L'ENTE e LA PROVA
+   -------------------------------------------------------------------------- */
+.valore { padding-block: var(--section); background: var(--ground); }
+.valore .grid { row-gap: clamp(32px, 4vw, 56px); align-items: start; }
+.valore h2.head { grid-column: 1 / 10; }
+.valore-lista { grid-column: 1 / 7; }
+.valore-lista li { padding: 24px 0; border-top: 1px solid var(--line); }
+.valore-lista li:last-child { border-bottom: 1px solid var(--line); }
+.valore-lista h3 { font-size: var(--step-lead); }
+.valore-lista p { margin-top: 8px; max-width: 54ch; color: var(--on-ground-soft); }
+/* il registro: un foglio strappato lungo la perforazione */
+.registro {
+  grid-column: 8 / 13;
+  position: sticky;
+  top: 32px;
+  padding: 40px clamp(24px, 2.6vw, 36px) 28px;
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  background: radial-gradient(circle at 8px 0, transparent 4px, var(--deep) 4.5px) 0 0 / 16px 100%;
+  color: var(--on-deep);
+}
+.registro header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.registro h3 { font-size: var(--step-lead); }
+.registro header span, .registro > p { font-size: var(--step-small); color: var(--on-deep-soft); }
+.registro ol { margin: 20px 0; }
+.registro li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: var(--step-body);
+  line-height: 1.4;
+}
+.registro time { font-weight: 600; font-variant-numeric: tabular-nums; }
+.registro .rinuncia { color: #ffcf33; }
+
+.prova { padding-block: var(--section); background: var(--paper); color: var(--ink); }
+.prova .grid { align-items: stretch; row-gap: 32px; }
+.prova-foto { grid-column: 1 / 6; min-height: 420px; }
+.prova-testo { grid-column: 6 / 13; padding-left: clamp(0px, 3vw, 48px); align-self: center; }
+.prova-testo .head { font-size: clamp(2.25rem, 1.2rem + 2.6vw, 3.5rem); }
+.prova-lead { margin-top: 20px; font-size: var(--step-lead); line-height: 1.4; color: var(--ink-soft); max-width: 44ch; }
+.prova-patti { margin-top: 36px; display: grid; grid-template-columns: 1.25fr 1.1fr 0.9fr; gap: 24px; }
+.prova-patti h3 { padding-bottom: 12px; border-bottom: 2px solid var(--accent); font-size: 1.125rem; }
+.prova-patti li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: var(--step-small); line-height: 1.4; }
+.prova-nota { margin-top: 20px; font-size: 0.8125rem; line-height: 1.45; color: var(--ink-soft); }
+
+@media (max-width: 1100px) {
+  .valore h2.head, .valore-lista, .registro, .prova-foto, .prova-testo { grid-column: 1 / -1; }
+  .registro { position: static; }
+  .prova-testo { padding-left: 0; }
+  .prova-foto { min-height: 0; max-height: 460px; }
+}
+@media (max-width: 640px) {
+  .prova-patti { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .valle-stage .rotta, .valle-stage .drone { animation: none; }
+  .valle-foto, .pin, .via-ok, .via-oltre { transition: none; }
+}
