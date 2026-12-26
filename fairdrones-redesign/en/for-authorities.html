@@ -26,8 +26,8 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 <script>
   // Applica il tema salvato prima del rendering (evita il flash)
@@ -36,6 +36,7 @@
 </script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/rotta.js" defer></script>
+<script src="../assets/valle.js" defer></script>
 </head>
 <body data-page="enti">
 
@@ -71,7 +72,7 @@
       <div class="page-hero-side" data-rise>
         <p class="page-hero-lead">For municipalities, mountain communities and parks: deliveries and links to isolated areas. One counterpart, authorised local operators.</p>
         <p><a href="./#contatti-enti" class="btn btn-accent">Request a site visit</a></p>
-        <p><a href="./" class="textlink">Try the simulation: close a road</a></p>
+        <p><a href="#simulazione" class="textlink">What if a road closes? Try the simulation</a></p>
         <p class="page-hero-proof">First season in preparation in the Lombardy Alps, with 10 interested mountain huts in Val Codera.</p>
       </div>
     </div>
@@ -97,6 +98,35 @@
       <li class="pillar"><h3>No fleet to buy</h3><p>Authorised local operators fly. You buy no drones and hire no pilots; ground equipment is minimal and can be co-funded.</p><p class="pillar-detail">Zero drones owned</p></li>
       <li class="pillar"><h3>Every flight on record</h3><p>Flights, kilos and cancellations with time and reason: a log ready for checks and reporting, and a report at the end of the season.</p><p class="pillar-detail">Including flights that do not take off</p></li>
     </ul>
+  </section>
+
+  <!-- LA SIMULAZIONE: si chiude una strada (assets/valle.js, modo "strade") -->
+  <section class="simula" id="simulazione" data-valle="strade" data-lato="dx" aria-labelledby="sim-title">
+    <div class="grid">
+      <h2 id="sim-title" class="display head" data-rise>What if a road closes?</h2>
+      <p class="simula-lead" data-rise>With the service already running, the plan is ready in advance: who depends on a single road, in what order to resupply them, with how many flights. Try closing one.</p>
+      <div class="valle-stage"><img class="valle-foto" src="../assets/img/valle-m.webp" width="1100" height="900" alt="An Alpine valley from above: the town on the valley floor, forests, and roads climbing to the places higher up" loading="lazy"></div>
+    <div class="card valle-pannello" role="group" aria-label="Simulation: choose a route to close">
+      <h3>Which route closes?</h3>
+      <p class="valle-tag">Simulation, sample data</p>
+      <div class="valle-vie">
+          <button type="button" data-via="s1" aria-pressed="false">Road 1</button>
+          <button type="button" data-via="s2" aria-pressed="false">Road 2</button>
+          <button type="button" data-via="t3" aria-pressed="false">Trail 3</button>
+      </div>
+      <ul class="valle-legenda">
+        <li class="l-ok">Open</li><li class="l-no">Closed</li><li class="l-volo">By air only</li>
+      </ul>
+      <div aria-live="polite">
+        <p class="valle-idle">Pick one, or two together. See who is cut off, how many days of supplies they have and how many flights it takes.</p>
+        <div class="valle-esito" hidden>
+          <div class="valle-dati"></div>
+          <a href="./#contatti-enti" class="btn btn-accent">Do this for your territory</a>
+        </div>
+      </div>
+    </div>
+      <p class="valle-fonti">People, supplies and the landslide are hypothetical; 3 kg a day per person, 37 kg per flight. Terrain TINITALY 1.1, INGV, CC BY 4.0. Contains modified Copernicus Sentinel data 2026. © ESA WorldCover 2021. © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+    </div>
   </section>
 
   <!-- LA PROVA: una stagione, un solo luogo -->
