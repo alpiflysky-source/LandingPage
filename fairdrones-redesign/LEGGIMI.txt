@@ -26,17 +26,23 @@ CONTENUTO DELLA CARTELLA
   cookie-policy.html    Informativa cookie
   assets/style.css      Tutto lo stile del sito
   assets/fonts/         Font Manrope e Inter (in locale, niente Google Fonts)
-  assets/img/           Foto del team e immagini del sito. Logo (versione V2):
-                        logo-mark.svg             simbolo nuovo (F a due foglie, dal deck
-                                                  finale su Canva), a colori, vettoriale
-                        logo-fairdrones.svg       logo V2 con la scritta (non piu' usato)
-                        logo-fairdrones-mono.svg  logo V2 in un colore (non piu' usato).
-                          Nella barra in alto e nel footer il logo monocromatico e'
-                          scritto direttamente nell'HTML: prende il colore del testo
-                          (bianco sulla foto, verde scuro sulle pagine chiare, chiaro
-                          con il tema scuro). Sui telefoni stretti resta solo il simbolo.
+  assets/img/           Foto del team e immagini del sito. Logo:
+                        logo-mark.svg             simbolo (F a due foglie), a colori
+                        logo-fairdrones.svg       simbolo con la scritta, a colori
+                        logo-fairdrones-mono.svg  lo stesso in un solo colore
+                          Nella barra in alto e nel footer il logo e' scritto
+                          direttamente nell'HTML: "Drones" e la foglia bassa sono
+                          sempre lime; "Fair" e la foglia alta sono verde scuro sui
+                          fondi chiari e chiari sui fondi scuri. Sui telefoni stretti
+                          resta solo il simbolo.
                         favicon.svg, favicon-32.png, apple-touch-icon.png  icone del sito
                         logo.png             simbolo su cerchio bianco, 512 px
+
+COLORI
+  Due verdi, quelli del logo: #103a1c (scuro) e #7cb60e (lime, per i pulsanti).
+  Il lime non si legge come testo su fondo chiaro: li' si usa #4a7009.
+  Giallo e rosso solo per gli stati (solo in volo, volo non partito, strada chiusa).
+  Si cambiano tutti all'inizio di assets/style.css.
 
   Fuori dalla cartella, nella radice del repository:
   netlify.toml          Dice a Netlify di pubblicare la cartella fairdrones-redesign
