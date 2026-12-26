@@ -24,8 +24,11 @@ CONTENUTO DELLA CARTELLA
                         toglierli finche' si usano queste immagini.
   privacy-policy.html   Informativa privacy (GDPR, artt. 13-14)
   cookie-policy.html    Informativa cookie
-  assets/style.css      Tutto lo stile del sito
-  assets/fonts/         Font Manrope e Inter (in locale, niente Google Fonts)
+  assets/rotta.js       La rotta gialla che unisce le sezioni e atterra sui contatti. Si
+                        disegna da sola: per farla passare a destra di una sezione
+                        aggiungi data-lato="dx" alla <section>.
+  assets/style.css      Tutto lo stile del sito (vedi GRAFICA qui sotto)
+  assets/fonts/         Font Barlow e Barlow Semi Condensed (in locale, licenza OFL)
   assets/img/           Foto del team e immagini del sito. Logo:
                         logo-mark.svg             simbolo (F a due foglie), a colori
                         logo-fairdrones.svg       simbolo con la scritta, a colori
@@ -46,6 +49,17 @@ COLORI
 
   Fuori dalla cartella, nella radice del repository:
   netlify.toml          Dice a Netlify di pubblicare la cartella fairdrones-redesign
+
+GRAFICA: IL SITO E' UNA CARTA DEL TERRITORIO
+  - Un solo foglio chiaro dall'apertura ai contatti, un solo fondo scuro alla fine.
+  - I segni sono quelli della simulazione: giallo = in volo, rosso = chiuso o non
+    partito, tratteggio = ancora da fare. Il verde lime e' solo per i pulsanti.
+  - assets/img/carta.svg: curve di livello vere della Val Codera, una ogni 100 m. Ogni
+    pagina ne inquadra un pezzo (viewBox nell'apertura). I crediti delle quote (EU-DEM
+    Copernicus, SRTM) sono nel footer: non toglierli finche' si usa la carta.
+  - Il profilo in "Come si parte" e' quello vero della stessa valle. Le rotte sono esempi.
+  - Aprendo i file con un doppio clic le curve di livello possono non comparire
+    (il browser le blocca): sul sito pubblicato ci sono.
 
 COME VEDERLO
   Fai doppio clic su index.html: si apre nel browser.
