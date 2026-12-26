@@ -157,7 +157,7 @@ ol {
 
 h1, h2, h3 {
   font-family: var(--display);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
@@ -168,9 +168,9 @@ p {
 
 .display {
   font-family: var(--display);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.02;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
   text-wrap: balance;
 }
 
@@ -305,8 +305,6 @@ p {
   object-fit: cover;
   object-position: 22% 62%;
   z-index: -2;
-  transform-origin: 30% 40%;
-  animation: drift 28s ease-in-out infinite alternate;
 }
 
 /* velo neutro solo dietro la barra in alto */
@@ -320,10 +318,6 @@ p {
   pointer-events: none;
 }
 
-@keyframes drift {
-  from { transform: scale(1.04) translate3d(0, 0, 0); }
-  to { transform: scale(1.12) translate3d(-2%, -1.5%, 0); }
-}
 
 .topbar {
   position: absolute;
@@ -443,10 +437,10 @@ p {
 .waybill {
   grid-column: 7 / 12;
   padding: 56px clamp(28px, 3.6vw, 56px) 64px;
-  text-align: center;
+  text-align: left;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .waybill h1 {
@@ -465,8 +459,8 @@ p {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 14px 26px;
+  justify-content: flex-start;
+  gap: 16px 28px;
 }
 
 .waybill-fields {
@@ -474,8 +468,8 @@ p {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  padding-block: 22px;
+  gap: 20px;
+  padding: 20px 24px;
   border-radius: var(--r-md);
   background: var(--paper-2);
 }
@@ -489,7 +483,7 @@ p {
   font-weight: 600;
   font-size: var(--step-small);
   line-height: 1.35;
-  padding-inline: 8px;
+  margin-top: 4px;
 }
 
 /* --------------------------------------------------------------------------
@@ -529,7 +523,7 @@ p {
 
 .facts strong {
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
   font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem);
   line-height: 1;
@@ -751,32 +745,6 @@ p {
   object-position: 55% 45%;
 }
 
-.sw-live {
-  position: absolute;
-  left: 20px;
-  bottom: 20px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 16px;
-  border-radius: 999px;
-  background: rgba(6, 20, 10, 0.78);
-  color: #eef3ee;
-  font: 600 var(--step-small) / 1.2 var(--text);
-}
-.sw-live::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #23c062;
-  box-shadow: 0 0 0 0 rgba(35, 192, 98, 0.6);
-  animation: sw-pulse 2s var(--ease) infinite;
-}
-@keyframes sw-pulse {
-  70% { box-shadow: 0 0 0 9px rgba(35, 192, 98, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(35, 192, 98, 0); }
-}
 
 .sw-list {
   list-style: none;
@@ -795,7 +763,7 @@ p {
 
 .sw-num {
   width: 2.4ch;
-  font: 800 var(--step-small) / 1.6 var(--display);
+  font: 600 var(--step-small) / 1.6 var(--display);
   color: var(--accent);
   letter-spacing: 0.04em;
 }
@@ -858,7 +826,7 @@ p {
 .sw-read dd {
   margin: 2px 0 0;
   white-space: nowrap;
-  font: 800 var(--step-body) / 1.3 var(--display);
+  font: 600 var(--step-body) / 1.3 var(--display);
   font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
@@ -874,12 +842,10 @@ p {
   .sw-list { padding: 4px 20px; }
   .sw-item { gap: 12px; }
   .sw-read div { padding: 10px 10px; }
-  .sw-live { left: 12px; bottom: 12px; padding: 8px 12px; }
-}
+  }
 
 @media (prefers-reduced-motion: reduce) {
-  .sw-live::before { animation: none; }
-}
+  }
 
 /* --------------------------------------------------------------------------
    9. IL TEAM
@@ -921,12 +887,8 @@ p {
   height: 100%;
   object-fit: cover;
   object-position: 50% 30%;
-  transition: transform 0.6s var(--ease);
 }
 
-.member:hover .tile img {
-  transform: scale(1.04);
-}
 
 
 .member h3 {
@@ -1303,7 +1265,7 @@ p {
 
 .legal h1 {
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 0.95;
   font-size: var(--step-head);
@@ -1686,7 +1648,7 @@ p {
   padding: 7px 16px;
   border-radius: 999px;
   font-family: var(--display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: var(--step-small);
   line-height: 1.2;
   white-space: nowrap;
@@ -2247,7 +2209,7 @@ p {
   color: var(--on-deep);
 }
 .eco-num {
-  font: 800 var(--step-small) / 1.6 var(--display);
+  font: 600 var(--step-small) / 1.6 var(--display);
   letter-spacing: 0.04em;
   color: var(--accent);
 }
@@ -2291,7 +2253,7 @@ p {
 .uses li {
   padding: 18px 0;
   border-top: 1px solid var(--line);
-  font: 800 clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem) / 1.2 var(--display);
+  font: 600 clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem) / 1.2 var(--display);
   letter-spacing: -0.01em;
 }
 .next-note {
@@ -2319,7 +2281,7 @@ p {
 }
 .roadmap li[hidden] { display: none; }
 .roadmap-when {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
 }
 .roadmap li p:last-child { color: var(--ink-soft); }
@@ -2452,7 +2414,7 @@ p {
 .tef .grid { align-items: center; row-gap: 40px; }
 .tef-copy { grid-column: 1 / 7; }
 .tef-label {
-  font-weight: 700;
+  font-weight: 600;
   color: #6fd39a;
   margin-bottom: 14px;
 }
@@ -2619,7 +2581,7 @@ p {
   border-radius: 50%;
   background: var(--accent);
   color: var(--accent-ink);
-  font: 800 var(--step-body) / 1 var(--display);
+  font: 600 var(--step-body) / 1 var(--display);
 }
 .steps-list h3 { font-size: var(--step-lead); line-height: 1.25; }
 .steps-list p { color: var(--ink-soft); }
@@ -2738,7 +2700,7 @@ p {
   font-size: var(--step-sub);
   line-height: 1.1;
   margin-bottom: 12px;
-  color: var(--accent);
+  color: var(--on-ground);
 }
 .pillar p {
   max-width: 26ch;
@@ -2772,7 +2734,7 @@ p {
 }
 .stats li { display: grid; gap: 10px; align-content: start; }
 .stats strong {
-  font: 800 clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem) / 1 var(--display);
+  font: 600 clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem) / 1 var(--display);
   letter-spacing: -0.02em;
   color: var(--lime);
 }
@@ -2789,7 +2751,7 @@ p {
 
 .wins-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .win-who {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--accent);
 }
 .eco-card-key .win-who { color: var(--lime); }
@@ -2887,12 +2849,12 @@ p {
   line-height: 1.4;
   color: var(--on-deep-soft);
 }
-.svc-pains strong { color: var(--on-deep); font-weight: 700; }
+.svc-pains strong { color: var(--on-deep); font-weight: 600; }
 
 .pillars-grid.pillars-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pillar-detail {
   margin-top: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink) !important;
 }
 
@@ -2913,7 +2875,7 @@ p {
   justify-content: space-between;
   gap: 16px;
   padding: 20px 0;
-  font: 700 var(--step-body) / 1.35 var(--display);
+  font: 600 var(--step-body) / 1.35 var(--display);
 }
 .faq-item summary::-webkit-details-marker { display: none; }
 .faq-item summary::after {
