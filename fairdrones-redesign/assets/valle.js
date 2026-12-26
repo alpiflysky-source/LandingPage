@@ -1,4 +1,4 @@
-/* FairDrones: la simulazione in cima alla homepage ("Se si chiude la strada, chi resta isolato?").
+/* FairDrones: la simulazione in cima alla homepage.
    L'immagine è una ripresa della valle in 3D; strade, luoghi e voli sono disegnati sopra, in SVG.
    Persone, scorte e frana sono ESEMPI: si cambiano in LUOGHI. Se cambiate KG_PERSONA o KG_VOLO,
    aggiornate anche la riga "Ipotesi" sotto il pannello, nelle due homepage. Nessun dato viene inviato.
