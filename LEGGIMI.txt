@@ -1,7 +1,10 @@
 FAIRDRONES — NUOVO SITO
 =======================
 
-CONTENUTO DELLA CARTELLA
+Questo file sta fuori dalla cartella fairdrones-redesign apposta: tutto quello che
+e' li' dentro finisce online. Note interne, bozze e password non vanno mai li' dentro.
+
+CONTENUTO DELLA CARTELLA fairdrones-redesign
   index.html            Homepage generale: esempi di missione sulla valle, cosa facciamo,
                         come funziona, per chi (enti, aziende, chi riceve, operatori),
                         sicurezza, domande frequenti, moduli di contatto
@@ -15,6 +18,9 @@ CONTENUTO DELLA CARTELLA
                         for-companies.html, deliveries.html, about.html, thank-you.html
   _redirects            Indirizzo dell'area riservata e redirect delle vecchie pagine
                         come-funziona.html e tecnologia.html
+  _headers              Protezioni di sicurezza che il browser applica a ogni pagina.
+                        ATTENZIONE: bloccano ogni servizio esterno (statistiche, video,
+                        mappe) finche' il suo indirizzo non viene aggiunto li'.
   assets/site.js        Script comune a tutte le pagine (tema, menu su telefono, moduli)
   assets/valle.js       La valle. In homepage mostra quattro esempi di missione (elenco
                         MISSIONI); in per-enti si chiude una strada (elenco LUOGHI:
@@ -47,7 +53,8 @@ COLORI
   Giallo e rosso solo per gli stati (solo in volo, volo non partito, strada chiusa).
   Si cambiano tutti all'inizio di assets/style.css.
 
-  Fuori dalla cartella, nella radice del repository:
+  Fuori dalla cartella, nella radice del repository (non finisce online):
+  LEGGIMI.txt           Questo file
   netlify.toml          Dice a Netlify di pubblicare la cartella fairdrones-redesign
 
 GRAFICA: IL SITO E' UNA CARTA DEL TERRITORIO
